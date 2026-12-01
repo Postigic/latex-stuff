@@ -1,0 +1,216 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\setlength{\parindent}{0pt}
+
+\newtheorem*{claim}{Claim}
+\newtheorem{proposition}{Proposition}
+\newtheorem*{theorem}{Theorem}
+
+\DeclareMathOperator{\lcm}{lcm}
+
+\begin{document}
+
+\textbf{Problem Context (LeetCode 3411).} Given an array \texttt{nums} of length $n$ with 
+$1 \leq \texttt{nums}[i] \leq 10$, return the length of the longest product equivalent subarray.
+
+\medskip
+
+A subarray $x_1, x_2, \dots, x_k$ is \emph{product equivalent} if $P = GL$, where
+\[
+  P = \prod_{i=1}^{k} x_i, \qquad
+  G = \gcd(x_1, \dots, x_k), \qquad
+  L = \lcm(x_1, \dots, x_k).
+\]
+
+\medskip
+
+The analysis claims that the condition holds if and only if `no prime factor appears with exponent $> 1$ across 
+distinct elements'. As the wording admits more than one reading, we adopt the following.
+
+\begin{claim}
+  A subarray is product equivalent if and only if no prime has total exponent $> 1$ in $P$.
+\end{claim}
+
+\textbf{Counterexamples.} The backwards direction fails for length $1$: For $[2]$, the prime $2$ has a total 
+exponent of $1$, but the subarray is not product equivalent as $2 \neq 2 \cdot 2 = 4$. 
+
+\medskip
+
+The forward direction also fails for length $2$: For $[2, 2]$, the prime $2$ has a total exponent of $2$, but it 
+is product equivalent as $4 = 2 \cdot 2 = 4$ ($P = 4$, $G = 2$, $L = 2$).
+
+\medskip
+
+Thus the general claim is false. However, we can still derive some interesting propositions for length $1$ and 
+$2$ respectively, as shown below.
+
+\bigskip
+
+\textbf{Definitions.} For a prime $p$ and a positive integer $n$, $v_p(n)$ is 
+the exponent of $p$ in $n$, i.e., it is the $p$-adic valuation of $n$. Some important properties we will use are
+\begin{enumerate}
+    \item $v_p(nm) = v_p(n) + v_p(m)$
+    \item $d \mid n$ iff $v_p(d) \leq v_p(n)$ for every prime $p$.
+    \item If $v_p(n) = v_p(m)$ for every prime $p$, then $n = m$ by the Fundamental Theorem of 
+    Arithmetic 
+    \item For positive integers $x_1, \dots, x_k$ and every prime $p$, 
+    $v_p(\gcd(x_1, \dots, x_k)) = \min(v_p(x_i))$ and 
+    $v_p(\lcm(x_1, \dots, x_k)) = \max(v_p(x_i))$ where $i \in \{1, \dots, k\}$.
+\end{enumerate}
+
+\begin{proposition}
+    A subarray of length $1$ is product equivalent if and only if its element is $1$.
+\end{proposition}
+
+\begin{proof}
+    ($\Longrightarrow$) Let $[x]$ denote the length-$1$ subarray, and assume the subarray is product 
+    equivalent. Then $P = x$, $G = x$, and $L = x$. Thus the condition can be rewritten as 
+    \[
+    x = x \cdot x = x^2
+    \]
+    Rearranging and factoring, we get
+    \[
+    x(x - 1) = 0
+    \]
+    Hence $x = 0$ or $x = 1$. The first solution is rejected as it is outside of the constraints, so 
+    the only solution is $x = 1$, i.e., only $[1]$ satisfies the condition.
+
+    \medskip
+
+    ($\Longleftarrow$) Let $[1]$ denote the length-$1$ subarray with element $1$. Then $P = 1$, $G = 1$, and 
+    $L = 1$. Substituting into the condition, we get
+    \[
+    1 = 1 \cdot 1 = 1
+    \]
+    Therefore the subarray is product equivalent.
+
+    \medskip
+
+    Hence a subarray of length $1$ is product equivalent if and only if its element is $1$.
+\end{proof}
+
+\begin{proposition}
+    A subarray of length $2$ is always product equivalent.
+\end{proposition}
+
+\begin{proof}
+    Let $[x, y]$ denote the length-$2$ subarray, and let $a = v_p(x)$ and $b = v_p(y)$ for an arbitrary $p$. 
+    
+    \medskip
+    
+    By property 4, $v_p(G) = \min(a, b)$ and $v_p(L) = \max(a, b)$. WLOG, let $a \leq b$. Then 
+    $\min(a, b) + \max(a, b) = a + b$. Using property 1,
+    \[
+    v_p(xy) = v_p(x) + v_p(y) = a + b = \min(a, b) + \max(a, b) = v_p(G) + v_p(L) = v_p(GL)
+    \]
+    Since $p$ was arbitrary, $v_p(xy) = v_p(GL)$ holds for every prime, so by property 3, 
+    $xy = GL$.
+    
+    \medskip
+
+    Hence every subarray of length $2$ is product equivalent.
+\end{proof}
+
+\bigskip
+
+Moving on from the propositions, we have shown prior that the general claim is false (length-$1$ and $2$ 
+subarrays). Therefore, let us prove a refined version of the claim, namely, 
+
+\begin{theorem}
+    A subarray of length $k \ge 3$ is product equivalent if and only if no prime divides two distinct elements
+    of the subarray, i.e., all elements are pairwise coprime.
+\end{theorem}
+
+\begin{proof}
+    ($\Longrightarrow$) Let $[x_1, x_2, \dots, x_k]$ denote the length-$k$ subarray, where $k \ge 3$, and 
+    assume it is product equivalent. Fixing an arbitrary prime $p$, let $e_i = v_p(x_i)$ for 
+    $i \in \{1, 2, \dots, k\}$, so 
+    \[
+    v_p(P) = e_1 + e_2 + \dots + e_k
+    \]
+    By property 4,
+    \[
+    v_p(G) = \min(e_1, e_2, \dots, e_k) \qquad v_p(L) = \max(e_1, e_2, \dots, e_k)
+    \]
+
+    \medskip
+
+    Let $e_{(1)}, e_{(2)}, \dots, e_{(k)}$ denote the sorted exponents in non-decreasing order, i.e., 
+    $e_{(1)} \le e_{(2)} \le \dots \le e_{(k)}$. Then $v_p(P)$, $v_p(G)$, and $v_p(L)$ are still the same 
+    because sums, minima, and maxima do not depend on order. In particular, $v_p(G) = e_{(1)}$ and 
+    $v_p(L) = e_{(k)}$. From our assumption, we know that $P = GL$, so by property 1,
+    \[
+    v_p(P) = v_p(G) + v_p(L)
+    \]
+    Substituting and rearranging, we get 
+    \[
+    e_{(2)} + e_{(3)} + \dots + e_{(k-1)} = 0
+    \]
+    By definition of $v_p$, the exponents are non-negative integers. Hence for the above equation to hold, it 
+    must be that $e_{(2)} = e_{(3)} = \dots = e_{(k-1)} = 0$. 
+
+    \medskip
+    
+    Since $k \ge 3$, at least $e_{(2)}$ exists as a middle term, so since $e_{(1)}$ is the minimum, it must be 
+    that $e_{(1)} \le e_{(2)} = 0 \implies e_{(1)} = 0$. Furthermore, since $e_{(k)}$ is the maximum, and all 
+    other exponents are $0$, $e_{(k)} \ge 0$ (unconstrained). 
+
+    \medskip
+    
+    Therefore, at most one exponent is non-zero per prime. Since $e_i > 0$ if and only if $p \mid x_i$, at most 
+    one element is divisible by $p$. Since $p$ was arbitrary, it follows that no prime divides two distinct 
+    elements.
+
+    \medskip
+
+    ($\Longleftarrow$) Let $[x_1, x_2, \dots, x_k]$ denote the length-$k$ subarray 
+    (strictly speaking, only $k \ge 2$ is required for the backwards direction as $e_{(1)}$ and $e_{(k)}$ have 
+    to be different positions), and assume that no prime divides two distinct elements. In other words, at most 
+    one exponent is non-zero for every prime, $p$.
+
+    \medskip
+    
+    As such, among the sorted exponents $e_{(1)}, e_{(2)}, \dots, e_{(k)}$, if some exponent is non-zero, it is 
+    the largest, so it sits at position $k$, and the rest ($e_{(1)}, e_{(2)}, \dots, e_{(k-1)}$) must be $0$. 
+    Therefore, $v_p(P) = e_{(k)}$, $v_p(L) = e_{(k)}$ and $v_p(G) = 0$. Substituting into 
+    \[
+    v_p(P) = v_p(G) + v_p(L)
+    \]
+    we get 
+    \[
+    e_{(k)} = 0 + e_{(k)} = e_{(k)}
+    \]
+    which is trivially true. Since $p$ was arbitrary, the equation holds for every prime, and by properties 1 
+    and 3, $P = GL$, i.e., the subarray is product equivalent.
+
+    \medskip
+
+    Hence a subarray of length $k \ge 3$ is product equivalent if and only if no prime divides two distinct 
+    elements.
+\end{proof}
+
+\bigskip
+
+\textbf{Remark.} Even if we limited the general claim to subarrays of length at least $3$, it still fails. 
+
+\medskip
+
+In particular, the backwards direction holds (total exponent $\le 1$ $\implies$ product equivalent), as 
+total exponent $\le 1$ for all primes means every prime divides at most one element, so by the theorem the 
+subarray is product equivalent. 
+
+\medskip
+
+However, the forwards direction does not hold (product equivalent $\implies$ total exponent $\leq 1$), as we 
+can construct a counterexample for any $k \ge 3$. To do so, let $[1, \dots, 1, 4]$ be the length $k$ subarray, 
+with $k - 1$ ones and one $4$. Then $P$ is $4$, $G$ is $1$, and $L$ is $4$, so this subarray is product 
+equivalent ($4 = 4 \cdot 1 = 4$), but the prime $2$ has a total exponent $> 1$.
+
+\medskip
+
+As such, we can see that the issue with the initial claim is that it imposes a stronger condition than 
+necessary. Namely, it requires squarefreeness and pairwise coprimality when pairwise coprimality is the only 
+condition required.
+
+\end{document}
