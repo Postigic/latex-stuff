@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\setlength{\parindent}{0pt}
+
+\newtheorem*{claim}{Claim}
+
+\begin{document}
+Start with the positive integers $1, \dots, 4n - 1$. In one move you may replace any two integers by their 
+difference.
+
+\begin{claim}
+    An even integer will be left after $4n - 2$ moves.
+\end{claim}
+
+\begin{proof}
+    Let $S_0 = 1 + \dots + (4n - 1)$. Initially, there are $2n$ odd integers and $2n - 1$ even integers. The odd 
+    integers can be grouped into $n$ pairs, each summing to an even integer, so the sum of the odds is even. The 
+    sum of the evens is trivially even. Since $S_0$ is the sum of the odds and the sum of the evens together, 
+    $S_0$ is even.
+
+    \medskip
+
+    Let $S_k$ denote the sum after $k \in \{0, \dots, 4n - 2\}$ moves, $a$, $b$ denote the two arbitrary integers 
+    replaced in move $k + 1$ ($k < 4n - 2$), and $a - b$ denote the difference, WLOG. The new sum, $S_{k+1}$, is 
+    given by
+    \[
+    S_{k+1} = S_k - a - b + (a - b) = S_k - 2b
+    \]
+    Hence the new sum differs from the old one by an even number, so its parity never changes. Since $S_0$ is 
+    even, $S_k$ is even for all $k$.
+
+    \medskip
+
+    Each move takes away two integers and adds one to the collection, so the number of integers decreases by $1$ 
+    per move. After $4n - 2$ moves, there will be $(4n - 1) - (4n - 2) = 1$ number left. When there is one number 
+    left, the sum $S_{4n-2}$ is the number itself, so the number must be even.
+
+    \medskip
+
+    Hence an even integer will be left after $4n - 2$ moves.
+\end{proof}
+
+\end{document}
