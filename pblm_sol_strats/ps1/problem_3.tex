@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\setlength{\parindent}{0pt}
+
+\newtheorem*{claim}{Claim}
+
+\begin{document}
+
+Assume an $8 \times 8$ chessboard with the usual colouring. In one step, you may either flip the colour 
+of all squares in (a) a row or column, or (b) a $2 \times 2$ square.
+
+\begin{claim}
+    The goal of attaining one black square cannot be reached in finitely many steps.
+\end{claim}
+
+\begin{proof}
+    Let $B_0 = 32$ denote the initial number of black squares, $B_k$ denote the number of black squares 
+    at step $k \in \mathbb{N}_0$. Furthermore, let $x$, $y$ denote the number of black and white squares 
+    in the affected section after step $k + 1$. 
+    
+    \medskip
+
+    $B_{k+1}$ is then given as follows,
+    \[
+    B_{k+1} = B_k + (x - y)
+    \]
+    If the step performed is (a), then $x + y = 8$, otherwise $x + y = 4$. Either way, the sum is always 
+    even, so $x$ and $y$ are both even or both odd (odd + even = odd = even + odd). 
+
+    \medskip
+    
+    As such, their difference must also be even, so $B_k$ never changes parity. Since $B_0$ is even, 
+    $B_k$ is even for all $k$ via induction. However, since the goal requires $B_k = 1$ which is odd, 
+    this means that the goal is unreachable.
+
+    \medskip
+
+    Hence the goal cannot be reached in finitely many steps.
+\end{proof}
+
+\end{document}
