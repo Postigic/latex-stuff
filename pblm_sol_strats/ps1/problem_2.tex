@@ -1,0 +1,83 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\setlength{\parindent}{0pt}
+
+\newtheorem*{claim}{Claim}
+
+\begin{document}
+
+Start with the set $\{3, 4, 12\}$. In each step you may choose two of the numbers $a$, $b$ and replace them 
+by $0.6a - 0.8b$ and $0.8a + 0.6b$. The two goals are:
+
+\medskip
+
+(a) $\{4,6,12\}$, (b) $\{x,y,z\}$ with $|x-4|, |y-6|, |z-12|$ each less than $1/\sqrt{3}$.
+
+\begin{claim}
+    Both goals are unreachable in finitely many steps.
+\end{claim}
+
+\begin{proof}
+    First, we note that $0.6 = 3/5$ and $0.8 = 4/5$. We can relate this to the 3-4-5 triangle, and in 
+    particular,
+    \[
+    \cos(\theta) = \frac{3}{5} \qquad \sin(\theta) = \frac{4}{5}
+    \]
+    where $\theta$ is the angle opposite the leg of length $4$. Substituting into the original expressions,
+    \[
+    0.6a - 0.8b = a\cos(\theta) - b\sin(\theta) \qquad 0.8a + 0.6b = a\sin(\theta) + b\cos(\theta) 
+    \]
+    We can see that this is equivalent to 
+    \[
+    \begin{bmatrix}
+        a\cos(\theta) - b\sin(\theta) \\ 
+        a\sin(\theta) + b\cos(\theta)
+    \end{bmatrix} 
+    =
+    \begin{bmatrix}
+        \cos(\theta) & -\sin(\theta) \\
+        \sin(\theta) & \cos(\theta)
+    \end{bmatrix}
+    \begin{bmatrix}
+        a \\
+        b
+    \end{bmatrix}
+    \]
+    which is rotation about the origin. A key property of rotation is that it preserves lengths. Therefore, 
+    the original point and all the points yielded through the procedure must lie on the surface of a sphere 
+    centred on the origin. In particular, 
+    \[
+    3^2 + 4^2 + 12^2 = 169
+    \]
+    Since the sum of squares is symmetric, the order of the coordinates does not matter. It thus suffices to 
+    check (a)'s reachability by comparing their squared radii,
+    \[
+    4^2 + 6^2 + 12^2 = 196 \neq 169
+    \]
+    Therefore (a) is unreachable.
+
+    \medskip
+
+    Next we need to check the reachability of (b). The three conditions together make an open cube centred 
+    on $(4, 6, 12)$ with half-side $1/\sqrt{3}$. The furthest a point can be from the centre of the cube is 
+    towards its corners (vertices). The distance is given by,
+    \[
+    \sqrt{\left(\frac{1}{\sqrt{3}}\right)^2 + \left(\frac{1}{\sqrt{3}}\right)^2 + 
+    \left(\frac{1}{\sqrt{3}}\right)^2} = 1
+    \]
+    Therefore every point in the cube is strictly less than $1$ away from the centre. To check if any point 
+    on the sphere can be in the cube, we use the reverse triangle inequality. For any point $P$ on the 
+    sphere,
+    \[
+    |(4, 6, 12) - P| \geq |(4, 6, 12)| - |P| = 14 - 13 = 1
+    \]
+    Since every point inside the cube is strictly less than $1$ away from the centre, (b) is unreachable as 
+    well.
+
+    \medskip
+
+    Hence both goals are unreachable in finitely many steps.
+\end{proof}
+
+\end{document}
